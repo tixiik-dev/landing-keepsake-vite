@@ -1,0 +1,22 @@
+//- Картка роботи портфоліо. Перша картка завантажується одразу, решта - відкладено.
+mixin work-card(work, i = 0)
+  -
+    const category = workCategories.find((c) => c.id === work.category)
+    const modifiers = { 'card--m-extra': work.mobileExtra, 'card--t-extra': work.tabletExtra }
+
+  article.card(class=modifiers, data-category=work.category)
+    a.card__link(href='#')
+      +picture(work.image, work.alt, {
+        className: 'card__img',
+        widths: [357, 714],
+        sizes: '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw',
+        width: work.width,
+        height: work.height,
+        lazy: i > 0,
+        priority: i === 0,
+      })
+      .card__overlay
+        span.card__plus
+          +icon('plus')
+        h3.card__title= work.title
+        p.card__category= category.label

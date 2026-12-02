@@ -1,0 +1,42 @@
+//- Шапка сайту. Мобільне меню - нативний popover (button + popovertarget), без JavaScript.
+a.skip-link(href='#main') Skip to content
+
+header.site-header
+  .container.site-header__inner
+    a.logo(href='#top', aria-label='Keepsake, back to top')
+      svg.logo__svg(viewBox='0 0 124 40', aria-hidden='true', focusable='false')
+        circle.logo__mark(cx='20', cy='20', r='20')
+        text.logo__initial(x='20', y='29', text-anchor='middle') K
+        text.logo__wordmark(x='42', y='29', textLength='82', lengthAdjust='spacingAndGlyphs') eepsake
+
+    button.burger(
+      type='button',
+      popovertarget='site-menu',
+      aria-controls='site-menu',
+      aria-label='Menu'
+    )
+      each line in [1, 2, 3]
+        span.burger__line
+
+    nav#site-menu.site-nav(popover, aria-label='Main')
+      ul.nav__list
+        each link in navLinks
+          li
+            a.nav__link(href=link.href, aria-current=link.active ? 'page' : false)
+              span= link.text
+              +icon('chevron').nav__chevron
+
+      .nav__actions
+        +btn('Contact us', `mailto:${site.email}`).nav__cta
+          +icon('mail')
+        a.fav(href='#top')
+          +icon('heart')
+          span.fav__label Favourites
+
+      .nav__contacts
+        p.nav__contacts-title Say hello
+        p
+          a(href=`mailto:${site.email}`)= site.email
+        p
+          a(href=`tel:${site.phoneHref}`)= site.phone
+        +social-list(socials)

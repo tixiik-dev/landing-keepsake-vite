@@ -1,0 +1,44 @@
+footer#contact.site-footer
+  .container
+    .footer__top
+      #subscribed.newsletter
+        h2.footer__title Newsletter
+
+        form.newsletter__form(action='#subscribed', method='get')
+          p.newsletter__lead Fresh case studies and design notes, once a month.
+          .newsletter__row
+            label.visually-hidden(for='email') Email address
+            input#email.newsletter__input(
+              name='email',
+              type='email',
+              required,
+              pattern='[^@\\s]+@[^@\\s]+\\.[^@\\s]+',
+              title='Enter an email like name@example.com',
+              autocomplete='email',
+              placeholder='Your email address',
+              aria-describedby='email-error'
+            )
+            +btn('Subscribe').newsletter__btn(type='submit')
+          p#email-error.newsletter__error Please enter a valid email address.
+          label.consent
+            input.consent__box(type='checkbox', name='consent', required)
+            span I agree to the privacy policy
+
+        .newsletter__success(role='status')
+          p.newsletter__done
+            +icon('check')
+            | You're in! Check your inbox to confirm.
+          p.newsletter__note One email a month. No spam, unsubscribe anytime.
+
+      .footer__links
+        each column in footerColumns
+          nav.footer__col(aria-labelledby=`footer-${column.id}`)
+            h2.footer__title(id=`footer-${column.id}`)= column.title
+            ul
+              each link in column.links
+                li
+                  a(href=link.href)= link.text
+
+    .footer__bottom
+      p.footer__copy &copy; #{ site.year } #{ site.name }. All rights reserved.
+      +social-list(socials)

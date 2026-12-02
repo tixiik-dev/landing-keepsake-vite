@@ -1,0 +1,27 @@
+@use 'sass:map';
+@use '../utils' as *;
+
+// Дизайн-токени з map-ів -> CSS custom properties
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  @each $name, $value in map.get($tokens, base) {
+    --#{$name}: #{$value};
+  }
+}
+
+@each $breakpoint in (md, lg) {
+  @include mq($breakpoint) {
+    :root {
+      @each $name, $value in map.get($tokens, $breakpoint) {
+        --#{$name}: #{$value};
+      }
+    }
+  }
+}

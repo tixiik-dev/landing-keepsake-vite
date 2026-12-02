@@ -1,0 +1,125 @@
+@use 'functions' as *;
+
+// Брейкпоінти (mobile first: це значення min-width)
+$breakpoints: (
+  md: 768px,
+  lg: 1280px,
+);
+
+// Кольори (дизайн-токени lab-07). У :root стають змінними --color-{ключ}
+$colors: (
+  accent: #f95858,
+  accent-hover: #e44646,
+  'teal': #2cd5c4,
+  text-dark: #3a3a3c,
+  text: #666a6e,
+  muted: #9aa0a6,
+  bg-light: #f0f3f4,
+  border: #e1e5e8,
+  footer: #2a2a2d,
+  overlay: rgb(30 32 36 / 82%),
+  'white': #fff,
+  // додаткові відтінки з макета
+  logo: #b9bec3,
+  dot: #cfd5d9,
+  chevron: #b8bdc2,
+  menu-line: #e8ecee,
+  footer-text: #a9adb3,
+  footer-muted: #8e9297,
+  footer-dim: #777b80,
+  footer-line: #3c3c40,
+  input-bg: #39393d,
+  checkbox: #55555a,
+  success-bg: #2b3a3b,
+  // іконки послуг
+  slate: #5b6678,
+  sky: #a9c7dd,
+  'green': #7fc47f,
+  'yellow': #f4c542,
+  'grey': #7f8896,
+  // соцмережі
+  rss: #f7a24a,
+  fb: #4f6cb1,
+  tw: #1eb4ea,
+  dr: #ee7cb0,
+  pi: #e64b4b,
+);
+
+// Шрифти. У :root стають змінними --font-{ключ}
+$fonts: (
+  heading: (
+    'Oswald',
+    'Arial Narrow',
+    sans-serif,
+  ),
+  body: (
+    'Open Sans',
+    'Arial',
+    sans-serif,
+  ),
+  script: (
+    'Dancing Script',
+    cursive,
+  ),
+);
+
+// Адаптивні значення: base - Mobile (375), md - Tablet (768), lg - Desktop (1280)
+$tokens: (
+  base: (
+    gutter: 20px,
+    section-gap: 56px,
+    header-h: 64px,
+    container-max: 1100px,
+    fs-h1: rem(26),
+    ls-h1: 3px,
+    fs-cta: rem(22),
+    fs-btn: rem(12),
+    fs-review: rem(16),
+    fs-stat: rem(38),
+    fs-logo: rem(22),
+    logo-mark: 34px,
+    service-icon: 72px,
+    grid-gap: 12px,
+    card-ratio: '1 / 0.72',
+  ),
+  md: (
+    gutter: 40px,
+    section-gap: 72px,
+    header-h: 84px,
+    fs-h1: rem(32),
+    ls-h1: 2px,
+    fs-cta: rem(24),
+    fs-btn: rem(13),
+    fs-review: rem(19),
+    fs-stat: rem(40),
+    fs-logo: rem(26),
+    logo-mark: 40px,
+    service-icon: 96px,
+    card-ratio: '1 / 0.79',
+  ),
+  lg: (
+    gutter: 90px,
+    section-gap: 90px,
+    header-h: 100px,
+    fs-h1: rem(40),
+    ls-h1: 3px,
+    fs-cta: rem(28),
+    fs-review: rem(22),
+    fs-stat: rem(48),
+    grid-gap: 14px,
+  ),
+);
+
+// Локальні шрифти: (родина, насиченість, файл у src/assets/fonts)
+$font-faces: (
+  ('Oswald', 300, 'oswald-latin-300-normal'),
+  ('Oswald', 400, 'oswald-latin-400-normal'),
+  ('Oswald', 700, 'oswald-latin-700-normal'),
+  ('Open Sans', 300, 'open-sans-latin-300-normal'),
+  ('Open Sans', 400, 'open-sans-latin-400-normal'),
+  ('Open Sans', 700, 'open-sans-latin-700-normal'),
+  ('Dancing Script', 700, 'dancing-script-latin-700-normal')
+);
+
+// Категорії фільтра портфоліо (мають збігатися з data/works.pug)
+$work-categories: (all, branding, identity, print, web, motion);

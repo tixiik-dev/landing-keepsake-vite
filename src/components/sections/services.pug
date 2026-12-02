@@ -1,0 +1,15 @@
+section#services.section(aria-labelledby='services-title')
+  .container
+    +section-title(
+      'services-title',
+      'What do we do',
+      'We are a small team of designers and makers who help brands look their best online and offline.',
+    )
+
+    .services
+      each service in services
+        article.service
+          .service__icon(class={ 'service__icon--heart': service.icon === 'illustration' })
+            +icon(service.icon)
+          h3.service__title= service.title
+          p= service.text

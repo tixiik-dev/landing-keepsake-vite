@@ -1,0 +1,22 @@
+//- Запис журналу. post - об'єкт з data/journal.pug. Прев'ю декоративне, тому alt порожній.
+mixin post-card(post)
+  article.post
+    +picture(post.image, '', {
+      className: 'post__img',
+      widths: [150, 300],
+      sizes: '(min-width: 768px) 150px, 96px',
+      width: 300,
+      height: 300,
+    })
+    .post__body
+      p.post__meta
+        time(datetime=post.date)= post.dateLabel
+        = ' '
+        span(aria-hidden='true') /
+        = ` ${post.category}`
+      h3.post__title= post.title
+      p.post__excerpt= post.excerpt
+      a.post__more(href='#')
+        | Read more
+        span.visually-hidden= ` about ${post.title}`
+        +icon('chevron')

@@ -1,0 +1,28 @@
+.consent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  line-height: 18px;
+  color: var(--color-footer-dim);
+  cursor: pointer;
+
+  &__box {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    background: transparent center / 10px no-repeat;
+    border: 1px solid var(--color-checkbox);
+    border-radius: 0;
+    appearance: none;
+    cursor: pointer;
+
+    &:checked {
+      background-color: var(--color-teal);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.4 2.4L8.5 2.6' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E");
+      border-color: var(--color-teal);
+    }
+  }
+}

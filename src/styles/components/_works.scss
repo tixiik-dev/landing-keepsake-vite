@@ -1,0 +1,101 @@
+@use '../utils' as *;
+
+// Портфоліо. Фільтр працює без JS: приховані радіокнопки + :checked ~
+.works {
+  &__radio,
+  &__toggle {
+    @include visually-hidden;
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include mq(md) {
+      flex-flow: row wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap);
+    margin-top: 24px;
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+
+    .btn {
+      width: 100%;
+
+      @include mq(md) {
+        width: auto;
+      }
+    }
+  }
+
+  // Активний чипс, фокус з клавіатури (радіо приховані візуально) та фільтрація карточок за data-category
+  @each $category in $work-categories {
+    &__radio--#{$category}:checked ~ &__head .chip[for='f-#{$category}'] {
+      color: var(--color-white);
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    &__radio--#{$category}:focus-visible ~ &__head .chip[for='f-#{$category}'] {
+      @include focus-ring;
+    }
+
+    @if $category != all {
+      &__radio--#{$category}:checked ~ &__grid .card:not([data-category='#{$category}']) {
+        display: none;
+      }
+    }
+  }
+
+  &__toggle:focus-visible ~ &__more .btn {
+    @include focus-ring;
+  }
+
+  &__toggle:checked ~ &__more {
+    display: none;
+  }
+
+  // Кількість карточок: mobile 5, tablet 8, desktop 9; решта - «Load more works»
+  &__radio--all:checked ~ &__toggle:not(:checked) ~ &__grid {
+    .card--m-extra {
+      display: none;
+    }
+
+    @include mq(md) {
+      .card--m-extra {
+        display: block;
+      }
+
+      .card--t-extra {
+        display: none;
+      }
+    }
+
+    @include mq(lg) {
+      .card--t-extra {
+        display: block;
+      }
+    }
+  }
+}

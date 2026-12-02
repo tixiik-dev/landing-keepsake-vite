@@ -1,0 +1,26 @@
+@use '../utils' as *;
+
+.chip {
+  @include heading-text(var(--fs-btn));
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  color: var(--color-text-dark);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+
+  @include transition;
+
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  @include mq(md) {
+    height: 34px;
+  }
+}

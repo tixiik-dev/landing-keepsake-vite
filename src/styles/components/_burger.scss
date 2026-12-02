@@ -1,0 +1,52 @@
+@use '../utils' as *;
+
+// Бургер (button + popover): три риски, у відкритому стані - хрестик
+.burger {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--color-text-dark);
+  background: none;
+  border: 0;
+
+  &__line {
+    position: absolute;
+    left: 9px;
+    width: 22px;
+    height: 2px;
+    background: currentcolor;
+
+    @include transition((transform, opacity));
+
+    &:nth-child(1) {
+      top: 12px;
+    }
+
+    &:nth-child(2) {
+      top: 19px;
+    }
+
+    &:nth-child(3) {
+      top: 26px;
+    }
+  }
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+body:has(.site-nav:popover-open) .burger__line {
+  &:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  &:nth-child(2) {
+    opacity: 0;
+  }
+
+  &:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}

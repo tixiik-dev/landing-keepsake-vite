@@ -1,0 +1,8 @@
+@use '../utils' as *;
+
+.posts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 24px;
+}

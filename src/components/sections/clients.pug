@@ -1,0 +1,25 @@
+section.section(aria-labelledby='clients-title')
+  .container
+    +section-title(
+      'clients-title',
+      'Clients & kind words',
+      'Some of the teams that trusted us with their brands.',
+    )
+
+    ul.logos
+      each client in clients
+        li.logos__item(class=`logos__item--${client.id}`)= client.name
+
+    figure.review
+      svg.review__quote(viewBox='0 0 29 22', width='29', height='22', aria-hidden='true')
+        use(href='#i-quote')
+      blockquote.review__text
+        p= review.text
+      figcaption.review__author
+        span.review__avatar(aria-hidden='true')= review.initials
+        span.review__who
+          span.review__name= review.name
+          span.review__role= review.role
+        span.review__dots(aria-hidden='true')
+          - for (let i = 0; i < review.slides; i++)
+            span

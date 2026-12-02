@@ -1,0 +1,42 @@
+@use '../utils' as *;
+
+.service {
+  flex: 1 1 calc(50% - 10px);
+  min-width: 0;
+  text-align: center;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: var(--service-icon);
+    height: var(--service-icon);
+    margin-inline: auto;
+    background: var(--color-bg-light);
+    border-radius: 50%;
+
+    &--heart {
+      color: var(--color-accent);
+    }
+  }
+
+  &__title {
+    @include heading-text(rem(14), 400, 1.5px);
+
+    margin-top: 16px;
+    line-height: 1.4;
+    color: var(--color-text-dark);
+  }
+
+  p {
+    margin-top: 8px;
+  }
+
+  @include mq(md) {
+    flex-basis: calc(50% - 16px);
+  }
+
+  @include mq(lg) {
+    flex: 1 1 0;
+    padding-inline: 12px;
+  }
+}

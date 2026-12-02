@@ -1,0 +1,26 @@
+//- Портфоліо: фільтр на :checked ~ (радіокнопки та чипси генеруються з workCategories)
+section#works.section.works(aria-labelledby='works-title')
+  .container
+    .works__body
+      each category, i in workCategories
+        input.works__radio(
+          class=`works__radio--${category.id}`,
+          type='radio',
+          name='filter',
+          id=`f-${category.id}`,
+          checked=i === 0
+        )
+      input#load-more.works__toggle(type='checkbox')
+
+      .works__head
+        +section-title('works-title', 'Our awesome works')
+        .filters(role='group', aria-label='Filter works by category')
+          each category in workCategories
+            label.chip(for=`f-${category.id}`)= category.label
+
+      .works__grid
+        each work, i in works
+          +work-card(work, i)
+
+      .works__more
+        +btn('Load more works', null, 'secondary', 'label')(for='load-more')

@@ -1,0 +1,39 @@
+@use '../utils' as *;
+
+.btn {
+  @include flex-center(inline-flex);
+  @include heading-text(var(--fs-btn));
+
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  @include transition;
+
+  .icon {
+    font-size: rem(18);
+  }
+
+  &--primary {
+    color: var(--color-white);
+    background: var(--color-accent);
+
+    &:hover {
+      background: var(--color-accent-hover);
+    }
+  }
+
+  &--secondary {
+    color: var(--color-text-dark);
+    background: var(--color-white);
+    border-color: var(--color-border);
+
+    &:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+}

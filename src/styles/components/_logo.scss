@@ -1,0 +1,28 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-script);
+  font-weight: 700;
+  color: var(--color-text-dark);
+
+  &__svg {
+    display: block;
+    height: var(--logo-mark);
+    width: auto;
+  }
+
+  &__mark {
+    fill: currentcolor;
+  }
+
+  &__initial {
+    fill: var(--color-white);
+    font-size: calc(var(--fs-logo) * 0.95);
+  }
+
+  &__wordmark {
+    fill: currentcolor;
+    font-size: var(--fs-logo);
+  }
+}

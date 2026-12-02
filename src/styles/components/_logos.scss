@@ -1,0 +1,61 @@
+@use '../utils' as *;
+
+// Логотипи клієнтів (текстові)
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8px;
+
+  @include mq(lg) {
+    margin-top: 0;
+  }
+
+  &__item {
+    @include flex-center;
+
+    flex: 0 0 50%;
+    height: 72px;
+    font-size: var(--fs-logo);
+    line-height: 1;
+    color: var(--color-logo);
+
+    @include mq(md) {
+      flex-basis: 33.333%;
+    }
+
+    @include mq(lg) {
+      flex-basis: 16.666%;
+      height: 100px;
+    }
+
+    &--nordly {
+      @include heading-text($weight: 700, $tracking: 0.5px);
+    }
+
+    &--halcyon {
+      font-family: Georgia, 'Times New Roman', serif;
+      letter-spacing: 1px;
+    }
+
+    &--arco {
+      @include heading-text($weight: 300, $tracking: 2px);
+    }
+
+    &--pinewood {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    &--vela {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    &--ostra {
+      font-family: var(--font-heading);
+      letter-spacing: 1px;
+    }
+  }
+}

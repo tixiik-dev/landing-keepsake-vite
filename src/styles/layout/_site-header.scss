@@ -1,0 +1,32 @@
+// Fixed header
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-h);
+  background: var(--color-white);
+
+  // Тінь з'являється після початку прокрутки (де підтримується scroll-driven animations)
+  @supports (animation-timeline: scroll()) {
+    animation: header-shadow linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 80px;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+}
+
+@keyframes header-shadow {
+  from {
+    box-shadow: 0 2px 12px rgb(58 58 60 / 0%);
+  }
+
+  to {
+    box-shadow: 0 2px 12px rgb(58 58 60 / 12%);
+  }
+}

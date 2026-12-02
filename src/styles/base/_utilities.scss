@@ -1,0 +1,23 @@
+@use '../utils' as *;
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// Кольори SVG-іконок послуг через змінні
+@each $name in ('slate', 'sky', 'green', 'yellow', 'grey') {
+  .fill-#{$name} {
+    fill: var(--color-#{$name});
+  }
+}
+
+.stroke-slate {
+  stroke: var(--color-slate);
+}

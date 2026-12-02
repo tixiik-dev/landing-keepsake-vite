@@ -1,0 +1,9 @@
+//- Preload двох шрифтів, які потрібні для першого екрана (підключається через prepend styles)
+each font in ['oswald-latin-400-normal', 'open-sans-latin-400-normal']
+  link(
+    rel='preload',
+    href=`/src/assets/fonts/${font}.woff2`,
+    as='font',
+    type='font/woff2',
+    crossorigin
+  )

@@ -1,0 +1,15 @@
+@use '../utils' as *;
+
+.site-footer {
+  padding-top: 48px;
+  color: var(--color-footer-text);
+  background: var(--color-footer);
+
+  @include mq(md) {
+    padding-top: 56px;
+  }
+
+  @include mq(lg) {
+    padding-top: 64px;
+  }
+}

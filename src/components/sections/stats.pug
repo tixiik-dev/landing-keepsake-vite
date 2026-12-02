@@ -1,0 +1,8 @@
+section.section(aria-labelledby='stats-title')
+  .container
+    h2#stats-title.visually-hidden Keepsake in numbers
+    ul.stats
+      each stat in stats
+        li.stat
+          span.stat__num= stat.value
+          span.stat__label= stat.label
